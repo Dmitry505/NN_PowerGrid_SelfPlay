@@ -1,0 +1,33 @@
+[project]
+name = "NN_PowerGrid_SelfPlay"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "Your Name", email = "you@example.com"}
+]
+package-mode = false
+requires-python = ">=3.12,<3.15"
+dependencies = [
+    "grid2op[optional] (>=1.12.3,<2.0.0)",
+    "matplotlib (>=3.10.8,<4.0.0)",
+    "torch (>=2.11.0,<3.0.0)", # Здесь оставляем как строку
+    "stable-baselines3 (>=2.8.0,<3.0.0)",
+    "tensorboard (>=2.20.0,<3.0.0)",
+    "lightsim2grid (>=0.13.1,<0.14.0)",
+    "sb3-contrib (>=2.8.0,<3.0.0)",
+    "setuptools (<82)",
+    "imageio (>=2.37.3,<3.0.0)",
+    "streamlit (>=1.57.0,<2.0.0)",
+]
+
+[[tool.poetry.source]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+priority = "explicit"
+
+[tool.poetry.dependencies]
+torch = { version = ">=2.11.0,<3.0.0", source = "pytorch-cpu" }
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
